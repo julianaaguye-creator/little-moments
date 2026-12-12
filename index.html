@@ -18,7 +18,7 @@
 .content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}.tiny{color:#b28ad8;margin:38px 0 18px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a56d9d;margin:0 0 15px}
 h1{font:500 clamp(38px,8vw,54px)/1.15 'Playfair Display',serif;margin:0;color:#514064}h1 em{color:#d46fa7;font-weight:600}
 .copy{font-size:14px;line-height:1.9;color:#766482;margin:18px 0 10px}
-.gift{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;margin-top:30px;color:#f3d9f1}.box{width:104px;height:83px;display:block;position:relative;margin-top:20px;background:linear-gradient(135deg,#ff9fc9,#a88bff);border-radius:5px 5px 10px 10px;box-shadow:0 12px 30px #10091c66}.lid{position:absolute;width:116px;height:21px;left:-6px;top:-13px;border-radius:5px;background:linear-gradient(135deg,#ffd1e7,#b8a0ff)}.rv{position:absolute;left:43px;top:0;width:18px;height:83px;background:#f9d7e9aa}.rh{position:absolute;left:0;top:32px;width:104px;height:15px;background:#f9d7e9aa}.bow{position:absolute;top:-39px;left:39px;font-size:32px;color:#ffe4f7}.glow{pointer-events:none;position:absolute;width:150px;height:110px;background:#e8a7e833;filter:blur(22px);border-radius:50%}.caption{font-size:11px;letter-spacing:1px;margin-top:27px;color:#916d9e}.bottom{font-size:9px;letter-spacing:2px;color:#a18ca9;margin:42px 0 0}.bottom span,footer span{color:#efa9dc;margin-left:5px}
+.gift{position:relative;z-index:10;pointer-events:auto;touch-action:manipulation;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;margin-top:30px;color:#f3d9f1}.box{width:104px;height:83px;display:block;position:relative;margin-top:20px;background:linear-gradient(135deg,#ff9fc9,#a88bff);border-radius:5px 5px 10px 10px;box-shadow:0 12px 30px #10091c66}.lid{position:absolute;width:116px;height:21px;left:-6px;top:-13px;border-radius:5px;background:linear-gradient(135deg,#ffd1e7,#b8a0ff)}.rv{position:absolute;left:43px;top:0;width:18px;height:83px;background:#f9d7e9aa}.rh{position:absolute;left:0;top:32px;width:104px;height:15px;background:#f9d7e9aa}.bow{position:absolute;top:-39px;left:39px;font-size:32px;color:#ffe4f7}.gift *{pointer-events:none}.glow{pointer-events:none;position:absolute;width:150px;height:110px;background:#e8a7e833;filter:blur(22px);border-radius:50%}.caption{font-size:11px;letter-spacing:1px;margin-top:27px;color:#916d9e}.bottom{font-size:9px;letter-spacing:2px;color:#a18ca9;margin:42px 0 0}.bottom span,footer span{color:#efa9dc;margin-left:5px}
 .icon{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fbe2f2;border:1px solid #efc9e8;color:#d46fa7;margin:24px 0 27px}
 .count{font-size:9px;letter-spacing:2px;color:#a58ab5;margin-top:18px}h2{font:500 clamp(25px,5vw,34px)/1.5 'Playfair Display',serif;color:#574263;max-width:420px;margin:13px auto 25px}
 .dots{display:flex;gap:8px;margin:3px 0 28px}.dots i{height:5px;width:22px;border-radius:5px;background:#e7d9ed}.dots i.active{background:#e78ab9}
@@ -47,7 +47,7 @@ footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876
 <div class="tiny">✧</div><p class="eyebrow">A little something, just for you</p>
 <h1>Hey, <em>Nuratu 🎀</em>.</h1>
 <p class="copy">I made a little something for you.<br>Nothing big. Just a moment to make you smile.</p>
-<button type="button" class="gift" id="openGift" aria-label="Open your gift" onclick="window.startLittleGift()"><span class="glow"></span><span class="box"><span class="lid"></span><span class="rv"></span><span class="rh"></span><span class="bow">♡</span></span><span class="caption">Tap to open your little gift</span></button>
+<button type="button" class="gift" id="openGift" aria-label="Open your gift"><span class="glow"></span><span class="box"><span class="lid"></span><span class="rv"></span><span class="rh"></span><span class="bow">♡</span></span><span class="caption">Tap to open your little gift</span></button>
 <p class="bottom">MADE WITH A LITTLE EXTRA THOUGHT <span>♡</span></p>
 </div></section><footer>A SMALL GIFT, WITH GOOD THOUGHTS <span>✧</span> JUST BECAUSE</footer>
 </main>
@@ -83,7 +83,7 @@ function showEnding(){
 content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self, Nuratu.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
 document.getElementById('again').addEventListener('click',()=>{step=0;complimentCount=0;location.reload();});
 }
-window.startLittleGift=function(){step=0;showMessage();};
+document.addEventListener('click',function(event){const gift=event.target.closest('#openGift');if(gift){event.preventDefault();step=0;showMessage();}},true);
 })();
 </script>
 </body></html>
