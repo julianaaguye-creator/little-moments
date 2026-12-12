@@ -173,6 +173,36 @@ footer{z-index:4}
 @keyframes lightBloom{from{transform:scale(.92) translate(-1%,1%);opacity:.28}to{transform:scale(1.12) translate(1%,-1%);opacity:.72}}
 @media(prefers-reduced-motion:reduce){.page,.atmosphere:before,.atmosphere:after{animation:none!important}}
 
+
+/* Shooting-star moment: the star travels across the wish sky when tapped */
+.wish-sky{isolation:isolate}
+.wish-sky:before,.wish-sky:after{z-index:0}
+.wish-star{position:relative;z-index:2;transition:opacity .35s ease}
+.wish-sky.launched:before{
+ content:"";position:absolute;z-index:3;top:24%;left:-42%;width:58%;height:3px;
+ border-radius:50%;background:linear-gradient(90deg,transparent,#fff,#fffde5);
+ box-shadow:0 0 9px 3px #fff8d9,0 0 25px 8px #fff4c8;
+ transform:rotate(-24deg);animation:shootAcross 1.25s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.wish-sky.launched:after{
+ content:"✦   ·      ✧       ·   ✦";position:absolute;z-index:1;inset:0;
+ display:grid;place-items:center;color:#fff9d9;font-size:21px;letter-spacing:13px;
+ text-shadow:0 0 12px #fff,0 0 28px #fff3b0;
+ animation:skyWishFlash 1.4s ease-out both;
+}
+.wish-sky.launched .wish-star{opacity:.25;transform:scale(.5)}
+@keyframes shootAcross{
+ 0%{left:-42%;top:78%;opacity:0;transform:rotate(-24deg) scaleX(.5)}
+ 15%{opacity:1}
+ 75%{opacity:1}
+ 100%{left:105%;top:8%;opacity:0;transform:rotate(-24deg) scaleX(1.4)}
+}
+@keyframes skyWishFlash{
+ 0%{opacity:0;transform:scale(.65)}
+ 35%{opacity:1;transform:scale(1.12)}
+ 100%{opacity:.65;transform:scale(1)}
+}
+
 </style>
 </head>
 <body>
@@ -240,7 +270,7 @@ document.getElementById('finishBtn').addEventListener('click',showWish);
 
 function showWish(){
 content.innerHTML='<div class="icon">✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="garden-title">Make a wish, Nuratu</div><p class="scene-copy">Close your eyes for a moment, think of something lovely, then tap the glowing star. ✨</p><div class="wish-sky"><button type="button" class="wish-star" id="wishStar" aria-label="Make your wish">✦</button></div><p class="wish-reveal" id="wishReveal">Your little moment of magic is waiting...</p><button class="primary" id="wishContinue" disabled style="opacity:.5">One last surprise <span>→</span></button>';
-document.getElementById('wishStar').addEventListener('click',()=>{const star=document.getElementById('wishStar');if(star.classList.contains('made'))return;star.classList.add('made');document.getElementById('wishReveal').textContent='May the things your heart quietly hopes for find their way to you. May beautiful surprises always find you, too. 💜';const next=document.getElementById('wishContinue');next.disabled=false;next.style.opacity='1';});
+document.getElementById('wishStar').addEventListener('click',()=>{const star=document.getElementById('wishStar');if(star.classList.contains('made'))return;star.classList.add('made');const sky=document.querySelector('.wish-sky');sky.classList.add('launched');star.textContent='✧';star.disabled=true;document.getElementById('wishReveal').textContent='A little wish is finding its way into the universe...';const next=document.getElementById('wishContinue');setTimeout(()=>{document.getElementById('wishReveal').textContent='May the things your heart quietly hopes for find their way to you. May beautiful surprises always find you, too. 💜';next.disabled=false;next.style.opacity='1';},1450);});
 document.getElementById('wishContinue').addEventListener('click',showEnding);
 }
 
