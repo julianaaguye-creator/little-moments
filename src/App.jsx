@@ -1,42 +1,24 @@
 import { useState } from 'react';
 
-const surprises = {
-  one: {
-    name: 'Someone Special',
-    eyebrow: 'A little something, just for you',
-    messages: [
-      'Some people make an ordinary day feel a little brighter. You have that kind of presence.',
-      'I hope you never forget how much the little things about you matter. Your smile, your energy, and the way you make moments memorable.',
-      'So here is a tiny reminder: you are appreciated, you are worth celebrating, and you deserve beautiful days.'
-    ],
-    ending: 'Keep being your wonderful self. The world is better with your kind of light in it. 💜'
-  },
-  two: {
-    name: 'Dear You',
-    eyebrow: 'A small surprise to brighten your day',
-    messages: [
-      'Just a gentle reminder that even on the most ordinary days, there is something lovely about having you around.',
-      'You bring your own kind of magic into little moments. I hope life gives some of that goodness right back to you.',
-      'May you find reasons to smile today, unexpected happiness, and people who remind you how special you are.'
-    ],
-    ending: 'This little corner of the internet is yours. Enjoy every bit of it. 🌷'
-  }
+const surprise = {
+  name: 'Someone Special',
+  eyebrow: 'A little something, just for you',
+  messages: [
+    'Some people have a way of making an ordinary day feel a little brighter. You are one of those people.',
+    'I hope today gives you a reason to smile, something lovely to look forward to, and a reminder that you are appreciated.',
+    'Never underestimate the happiness your presence can bring. The little things about you make a difference.'
+  ],
+  ending: 'Keep being your lovely self. I hope life is gentle with you and gives you many beautiful moments. 💜'
 };
 
 export default function App() {
-  const recipient = new URLSearchParams(window.location.search).get('to') === 'two' ? 'two' : 'one';
-  const surprise = surprises[recipient];
   const [opened, setOpened] = useState(false);
   const [step, setStep] = useState(0);
-  const [musicOn, setMusicOn] = useState(false);
   const next = () => setStep(value => Math.min(value + 1, surprise.messages.length));
 
   return <main className="page-shell">
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="sparkle sparkle-a">✦</div><div className="sparkle sparkle-b">✧</div><div className="sparkle sparkle-c">✦</div>
-    <button className="music-toggle" onClick={() => setMusicOn(value => !value)} aria-label="Toggle music">
-      <span>{musicOn ? '♫' : '♪'}</span><span>{musicOn ? 'Music off' : 'Music'}</span>
-    </button>
     <section className="surprise-card">
       <div className="top-mark"><span className="mark-icon">♡</span> LITTLE MOMENTS</div>
       {!opened ? <div className="intro-content">
