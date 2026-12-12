@@ -1,5 +1,4 @@
-import { useMemo, useState } from 'react';
-import { Heart, Music2, VolumeX, Gift, Stars } from 'lucide-react';
+import { useState } from 'react';
 
 const surprises = {
   one: {
@@ -25,25 +24,23 @@ const surprises = {
 };
 
 export default function App() {
-  const params = new URLSearchParams(window.location.search);
-  const recipient = params.get('to') === 'two' ? 'two' : 'one';
-  const surprise = useMemo(() => surprises[recipient], [recipient]);
+  const recipient = new URLSearchParams(window.location.search).get('to') === 'two' ? 'two' : 'one';
+  const surprise = surprises[recipient];
   const [opened, setOpened] = useState(false);
   const [step, setStep] = useState(0);
   const [musicOn, setMusicOn] = useState(false);
-
-  const next = () => setStep(current => Math.min(current + 1, surprise.messages.length));
+  const next = () => setStep(value => Math.min(value + 1, surprise.messages.length));
 
   return <main className="page-shell">
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="sparkle sparkle-a">✦</div><div className="sparkle sparkle-b">✧</div><div className="sparkle sparkle-c">✦</div>
-    <button className="music-toggle" onClick={() => setMusicOn(!musicOn)} aria-label="Toggle music">
-      {musicOn ? <VolumeX size={17}/> : <Music2 size={17}/>}<span>{musicOn ? 'Music off' : 'Music'}</span>
+    <button className="music-toggle" onClick={() => setMusicOn(value => !value)} aria-label="Toggle music">
+      <span>{musicOn ? '♫' : '♪'}</span><span>{musicOn ? 'Music off' : 'Music'}</span>
     </button>
     <section className="surprise-card">
-      <div className="top-mark"><span className="mark-icon"><Heart size={15} fill="currentColor"/></span> LITTLE MOMENTS</div>
+      <div className="top-mark"><span className="mark-icon">♡</span> LITTLE MOMENTS</div>
       {!opened ? <div className="intro-content">
-        <div className="tiny-stars"><Stars size={22}/></div><p className="eyebrow">{surprise.eyebrow}</p>
+        <div className="tiny-stars">✧</div><p className="eyebrow">{surprise.eyebrow}</p>
         <h1>Hey, <em>{surprise.name}</em>.</h1>
         <p className="intro-copy">I made a little something for you.<br/>Nothing big. Just a moment to make you smile.</p>
         <button className="gift-button" onClick={() => setOpened(true)} aria-label="Open your gift">
@@ -52,7 +49,7 @@ export default function App() {
         </button>
         <p className="bottom-note">MADE WITH A LITTLE EXTRA THOUGHT <span>♡</span></p>
       </div> : <div className="reveal-content">
-        <div className="reveal-icon"><Gift size={25}/></div><p className="eyebrow">A LITTLE NOTE FOR YOU</p>
+        <div className="reveal-icon">♡</div><p className="eyebrow">A LITTLE NOTE FOR YOU</p>
         {step < surprise.messages.length ? <>
           <div className="message-count">A MOMENT FOR YOU · 0{step + 1}</div>
           <h2>{surprise.messages[step]}</h2>
