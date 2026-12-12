@@ -65,7 +65,7 @@ content.innerHTML='<div class="icon">♡</div><p class="eyebrow">A LITTLE NOTE F
 document.getElementById('next').addEventListener('click',()=>{step++;if(step<messages.length)showMessage();else showGarden();});
 }
 function showGarden(){
-content.innerHTML='<div class="icon">✿</div><p class="eyebrow">A LITTLE PLACE OF HAPPINESS</p><div class="scene-art"><span class="butterfly b1">🦋</span><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="butterfly b2">🦋</span></div><div class="garden-title">A tiny garden for Nuratu</div><p class="scene-copy">A little colour, a little sunshine, and a few flowers to brighten your day. Imagine this as your own little corner of happiness. 🌷</p><button class="primary" id="letterBtn">There's a little letter <span>→</span></button>';
+content.innerHTML='<div class="icon">✿</div><p class="eyebrow">A LITTLE PLACE OF HAPPINESS</p><div class="scene-art"><span class="butterfly b1">🦋</span><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="butterfly b2">🦋</span></div><div class="garden-title">A tiny garden for Nuratu</div><p class="scene-copy">A little colour, a little sunshine, and a few flowers to brighten your day. Imagine this as your own little corner of happiness. 🌷</p><button class="primary" id="letterBtn">A little letter awaits <span>→</span></button>';
 document.getElementById('letterBtn').addEventListener('click',showLetter);
 }
 function showLetter(){
