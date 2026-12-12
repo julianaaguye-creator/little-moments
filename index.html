@@ -58,13 +58,28 @@ footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876
 .magic{animation:float 3s ease-in-out infinite, sparklePulse 2s ease-in-out infinite alternate}
 @keyframes sparklePulse{to{filter:drop-shadow(0 0 12px #efa9dc);transform:scale(1.08)}}
 
+
+/* Wish experience and gentle background melody */
+.music-toggle{position:absolute;right:25px;top:22px;z-index:5;border:1px solid #efd5eb;background:#fff9f5e8;color:#946caa;border-radius:24px;padding:8px 12px;font:600 10px 'DM Sans';cursor:pointer;box-shadow:0 5px 15px #a17ab018}
+.music-toggle[aria-pressed="true"]{background:linear-gradient(110deg,#f9d9ec,#e5ddff);color:#805b9d}
+.wish-sky{width:100%;max-width:390px;min-height:190px;margin:12px auto 18px;border-radius:22px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff8d9 0%,#e9dfff 27%,#b9b9ed 65%,#8e9bc9 100%);box-shadow:inset 0 0 35px #fff9}
+.wish-sky:before,.wish-sky:after{content:'✦　·　✧　·　✦';position:absolute;color:#fff8d9;letter-spacing:12px;font-size:15px;animation:starDrift 5s ease-in-out infinite}
+.wish-sky:before{top:24px;left:12px}.wish-sky:after{bottom:22px;right:8px;animation-delay:-2s}
+.wish-star{border:0;background:none;color:#fff8d9;font-size:76px;line-height:1;cursor:pointer;filter:drop-shadow(0 0 13px #fff4b8);animation:starGlow 2s ease-in-out infinite;z-index:1}
+.wish-star.made{animation:wishBurst .8s ease forwards}
+@keyframes starGlow{50%{transform:scale(1.16);filter:drop-shadow(0 0 25px #fff2a6)}}
+@keyframes wishBurst{0%{transform:scale(1)}45%{transform:scale(1.65) rotate(18deg)}100%{transform:scale(1.05)}}
+@keyframes starDrift{50%{transform:translateY(-9px);opacity:.5}}
+.wish-reveal{font:italic 16px/1.8 'Playfair Display',serif;color:#fff;margin:8px auto 16px;max-width:340px;text-shadow:0 2px 12px #665b9a66}
+@media(max-width:520px){.music-toggle{right:16px;top:17px;padding:7px 9px;font-size:9px}}
+
 </style>
 </head>
 <body>
 <main class="page">
 <div class="ambient a1"></div><div class="ambient a2"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
 <section class="card" aria-live="polite">
-<div class="brand"><span>♡</span> LITTLE MOMENTS</div>
+<div class="brand"><span>♡</span> LITTLE MOMENTS</div><button type="button" class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Turn gentle music on">♫ Music: Off</button>
 <div class="content" id="content">
 <div class="tiny">✧</div><p class="eyebrow">A little something, just for you</p>
 <h1>Hey, <em>Nuratu 🎀</em>.</h1>
@@ -81,7 +96,27 @@ const messages=[
 'Never underestimate the happiness your presence can bring. The little things about you make a difference.'
 ];
 const ending='Keep being your lovely self. I hope life is gentle with you and gives you many beautiful moments. 💜';
-const content=document.getElementById('content');let step=0;let complimentCount=0;
+const content=document.getElementById('content');let step=0;let complimentCount=0;let musicOn=false;let audioContext=null;let musicTimer=null;let musicIndex=0;
+
+function playSoftNote(freq,when,duration){
+const osc=audioContext.createOscillator();const gain=audioContext.createGain();
+osc.type='sine';osc.frequency.setValueAtTime(freq,when);
+gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(0.035,when+0.12);gain.gain.exponentialRampToValueAtTime(0.001,when+duration);
+osc.connect(gain);gain.connect(audioContext.destination);osc.start(when);osc.stop(when+duration+0.03);
+}
+function startMusic(){
+const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+if(!audioContext)audioContext=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,493.88,587.33,659.25,523.25];
+const playNext=()=>{if(!musicOn||!audioContext)return;const now=audioContext.currentTime;playSoftNote(melody[musicIndex%melody.length],now,0.85);if(musicIndex%4===0)playSoftNote(melody[(musicIndex+2)%melody.length]/2,now,1.15);musicIndex++;};
+playNext();musicTimer=setInterval(playNext,680);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(audioContext&&audioContext.state==='running')audioContext.suspend();}
+function toggleMusic(){
+musicOn=!musicOn;const btn=document.getElementById('musicToggle');btn.textContent=musicOn?'♫ Music: On':'♫ Music: Off';btn.setAttribute('aria-pressed',String(musicOn));btn.setAttribute('aria-label',musicOn?'Turn gentle music off':'Turn gentle music on');if(musicOn)startMusic();else stopMusic();
+}
+document.getElementById('musicToggle').addEventListener('click',toggleMusic);
+
 function showMessage(){
 content.innerHTML='<div class="icon">♡</div><p class="eyebrow">A LITTLE NOTE FOR YOU</p><div class="count">A MOMENT FOR YOU · 0'+(step+1)+'</div><h2>'+messages[step]+'</h2><div class="dots"><i class="active"></i><i class="'+(step>0?'active':'')+'"></i><i class="'+(step>1?'active':'')+'"></i></div><button class="primary" id="next">'+(step===2?'One last thing':'Keep going')+' <span>→</span></button>';
 document.getElementById('next').addEventListener('click',()=>{step++;if(step<messages.length)showMessage();else showGarden();});
@@ -99,8 +134,15 @@ const notes=['Your smile is lovely','You have a special sparkle','You make momen
 const icons=['🌷','✨','☀️','💗'];
 content.innerHTML='<div class="icon">♡</div><p class="eyebrow">PICK A LITTLE HEART</p><h2 style="font-size:27px">Four little reminders for you</h2><p class="scene-copy">Tap each one to reveal a compliment.</p><div class="compliments">'+notes.map((n,i)=>'<button class="compliment" data-note="'+i+'"><span>♡</span>Tap to reveal</button>').join('')+'</div><p class="sub" id="complimentStatus">0 of 4 little reminders opened</p><button class="primary" id="finishBtn" disabled style="opacity:.5">See your final surprise <span>→</span></button>';
 document.querySelectorAll('.compliment').forEach(btn=>btn.addEventListener('click',()=>{if(btn.classList.contains('revealed'))return;const i=Number(btn.dataset.note);btn.classList.add('revealed');btn.innerHTML='<span>'+icons[i]+'</span>'+notes[i];complimentCount++;document.getElementById('complimentStatus').textContent=complimentCount+' of 4 little reminders opened';if(complimentCount===4){const finish=document.getElementById('finishBtn');finish.disabled=false;finish.style.opacity='1';}}));
-document.getElementById('finishBtn').addEventListener('click',showEnding);
+document.getElementById('finishBtn').addEventListener('click',showWish);
 }
+
+function showWish(){
+content.innerHTML='<div class="icon">✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="garden-title">Make a wish, Nuratu</div><p class="scene-copy">Close your eyes for a moment, think of something lovely, then tap the glowing star. ✨</p><div class="wish-sky"><button type="button" class="wish-star" id="wishStar" aria-label="Make your wish">✦</button></div><p class="wish-reveal" id="wishReveal">Your little moment of magic is waiting...</p><button class="primary" id="wishContinue" disabled style="opacity:.5">One last surprise <span>→</span></button>';
+document.getElementById('wishStar').addEventListener('click',()=>{const star=document.getElementById('wishStar');if(star.classList.contains('made'))return;star.classList.add('made');document.getElementById('wishReveal').textContent='May the things your heart quietly hopes for find their way to you. May beautiful surprises always find you, too. 💜';const next=document.getElementById('wishContinue');next.disabled=false;next.style.opacity='1';});
+document.getElementById('wishContinue').addEventListener('click',showEnding);
+}
+
 function showEnding(){
 content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self, Nuratu.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
 document.getElementById('again').addEventListener('click',()=>{step=0;complimentCount=0;location.reload();});
