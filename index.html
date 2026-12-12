@@ -26,6 +26,16 @@ h1{font:500 clamp(38px,8vw,54px)/1.15 'Playfair Display',serif;margin:0;color:#5
 .final{display:flex;flex-direction:column;align-items:center}.heart{font-size:62px;line-height:1;color:#e889b9;margin:18px 0 8px}.sub{font-size:12px;color:#927d9d}.again{margin-top:22px;background:none;border:0;color:#b56a9b;font:500 12px 'DM Sans';cursor:pointer}
 footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876e91;font-size:9px;letter-spacing:2px}
 @media(max-width:520px){.page{padding:70px 15px 60px}.card{min-height:590px;padding:26px 22px 24px;border-radius:23px}.s1{left:7%}.s2{right:7%}.s3{left:10%}.copy{font-size:13px}.bottom{font-size:8px;letter-spacing:1.5px}footer{font-size:8px;letter-spacing:1.3px}}
+
+/* Illustrated surprise scenes */
+.scene-art{width:100%;max-width:390px;min-height:150px;margin:12px auto 18px;border-radius:22px;background:linear-gradient(145deg,#e7f5ff,#f8e6ff 52%,#fff0e4);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:13px;padding:22px 12px;box-shadow:inset 0 0 30px #fff9}
+.flower{font-size:43px;filter:drop-shadow(0 5px 5px #9c7ab533);animation:sway 3.5s ease-in-out infinite}.flower:nth-child(2){font-size:58px;animation-delay:-1s}.flower:nth-child(3){animation-delay:-2s}.butterfly{position:absolute;font-size:24px;animation:float 4s ease-in-out infinite}.b1{top:15px;left:23px}.b2{right:25px;bottom:14px;animation-delay:-2s}.garden-title{font:500 27px 'Playfair Display',serif;color:#654b78;margin:5px 0 8px}.scene-copy{font-size:13px;line-height:1.8;color:#806d8c;max-width:390px;margin:0 auto 18px}
+@keyframes sway{50%{transform:translateY(-7px) rotate(5deg)}}
+.letter{width:100%;max-width:390px;padding:24px 22px;margin:10px auto 18px;border-radius:5px 18px 18px 18px;background:linear-gradient(145deg,#fffaf0,#fff0f6);box-shadow:0 12px 30px #9d78a522;border:1px solid #f4d9e9;text-align:left;position:relative}
+.letter:before{content:'♡';position:absolute;right:17px;top:10px;color:#e58ab8;font-size:23px}.letter p{font:italic 16px/1.9 'Playfair Display',serif;color:#765b7e;margin:8px 0}.letter .sign{font:600 12px 'DM Sans';color:#c274a4;text-align:right;margin-top:14px}
+.compliments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:390px;margin:15px auto 20px}.compliment{min-height:86px;border:1px solid #f1d6eb;border-radius:17px;background:linear-gradient(145deg,#fff,#fff0f7);color:#b76e9c;font:600 12px 'DM Sans';padding:12px 8px;cursor:pointer;box-shadow:0 6px 18px #a17ab018}.compliment span{display:block;font-size:20px;margin-bottom:5px}.compliment.revealed{background:linear-gradient(145deg,#f9e5f3,#e8e4ff);color:#765b8e}
+.magic{font-size:38px;letter-spacing:9px;margin:12px 0 17px;animation:float 3s ease-in-out infinite}.magic-end{font:500 clamp(27px,5vw,36px)/1.45 'Playfair Display',serif;color:#654b78;margin:8px auto 18px}
+
 </style>
 </head>
 <body>
@@ -49,14 +59,29 @@ const messages=[
 'Never underestimate the happiness your presence can bring. The little things about you make a difference.'
 ];
 const ending='Keep being your lovely self. I hope life is gentle with you and gives you many beautiful moments. 💜';
-const content=document.getElementById('content');let step=0;
+const content=document.getElementById('content');let step=0;let complimentCount=0;
 function showMessage(){
 content.innerHTML='<div class="icon">♡</div><p class="eyebrow">A LITTLE NOTE FOR YOU</p><div class="count">A MOMENT FOR YOU · 0'+(step+1)+'</div><h2>'+messages[step]+'</h2><div class="dots"><i class="active"></i><i class="'+(step>0?'active':'')+'"></i><i class="'+(step>1?'active':'')+'"></i></div><button class="primary" id="next">'+(step===2?'One last thing':'Keep going')+' <span>→</span></button>';
-document.getElementById('next').addEventListener('click',()=>{step++;if(step<messages.length)showMessage();else showEnding();});
+document.getElementById('next').addEventListener('click',()=>{step++;if(step<messages.length)showMessage();else showGarden();});
+}
+function showGarden(){
+content.innerHTML='<div class="icon">✿</div><p class="eyebrow">A LITTLE PLACE OF HAPPINESS</p><div class="scene-art"><span class="butterfly b1">🦋</span><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="butterfly b2">🦋</span></div><div class="garden-title">A tiny garden for Nuratu</div><p class="scene-copy">A little colour, a little sunshine, and a few flowers to brighten your day. Imagine this as your own little corner of happiness. 🌷</p><button class="primary" id="letterBtn">There's a little letter <span>→</span></button>';
+document.getElementById('letterBtn').addEventListener('click',showLetter);
+}
+function showLetter(){
+content.innerHTML='<div class="icon">✉</div><p class="eyebrow">A NOTE, JUST FOR YOU</p><div class="letter"><p>Dear Nuratu,</p><p>I hope this little surprise finds you smiling. You deserve kind moments, beautiful days, and reminders that the world is a brighter place with people like you in it.</p><p>Never forget to give yourself the same kindness and happiness you bring to others.</p><p class="sign">With a little thought ♡</p></div><button class="primary" id="complimentBtn">A few little compliments <span>→</span></button>';
+document.getElementById('complimentBtn').addEventListener('click',showCompliments);
+}
+function showCompliments(){
+const notes=['Your smile is lovely','You have a special sparkle','You make moments brighter','You deserve good things'];
+const icons=['🌷','✨','☀️','💗'];
+content.innerHTML='<div class="icon">♡</div><p class="eyebrow">PICK A LITTLE HEART</p><h2 style="font-size:27px">Four little reminders for you</h2><p class="scene-copy">Tap each one to reveal a compliment.</p><div class="compliments">'+notes.map((n,i)=>'<button class="compliment" data-note="'+i+'"><span>♡</span>Tap to reveal</button>').join('')+'</div><p class="sub" id="complimentStatus">0 of 4 little reminders opened</p><button class="primary" id="finishBtn" disabled style="opacity:.5">See your final surprise <span>→</span></button>';
+document.querySelectorAll('.compliment').forEach(btn=>btn.addEventListener('click',()=>{if(btn.classList.contains('revealed'))return;const i=Number(btn.dataset.note);btn.classList.add('revealed');btn.innerHTML='<span>'+icons[i]+'</span>'+notes[i];complimentCount++;document.getElementById('complimentStatus').textContent=complimentCount+' of 4 little reminders opened';if(complimentCount===4){const finish=document.getElementById('finishBtn');finish.disabled=false;finish.style.opacity='1';}}));
+document.getElementById('finishBtn').addEventListener('click',showEnding);
 }
 function showEnding(){
-content.innerHTML='<div class="final"><div class="heart">♡</div><p class="eyebrow">JUST A LITTLE REMINDER</p><h2>'+ending+'</h2><p class="sub">A little moment, saved just for you.</p><button class="again" id="again">Experience it again ↗</button></div>';
-document.getElementById('again').addEventListener('click',()=>{step=0;location.reload();});
+content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self, Nuratu.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
+document.getElementById('again').addEventListener('click',()=>{step=0;complimentCount=0;location.reload();});
 }
 document.getElementById('openGift').addEventListener('click',()=>{step=0;showMessage();});
 })();
