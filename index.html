@@ -109,13 +109,30 @@ footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876
 @keyframes starTwinkle{0%{opacity:.35;filter:brightness(.9) drop-shadow(0 0 2px #fff)}100%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 13px #fff)}}
 @media(prefers-reduced-motion:reduce){.page:before,.page:after,.card:before,.spark{animation:none!important}}
 
+
+/* Brighter all-over sparkle, including the glass card surface */
+.page:before{opacity:.9;background-size:230px 205px}
+.page:after{opacity:.72;background-size:175px 165px}
+.card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background-image:
+ radial-gradient(2px 2px at 8% 12%,#fff 60%,transparent 100%),
+ radial-gradient(2px 2px at 22% 38%,#fcecff 60%,transparent 100%),
+ radial-gradient(2px 2px at 39% 17%,#fff 60%,transparent 100%),
+ radial-gradient(3px 3px at 57% 65%,#fff8d9 60%,transparent 100%),
+ radial-gradient(2px 2px at 75% 28%,#fff 60%,transparent 100%),
+ radial-gradient(2px 2px at 91% 81%,#fff 60%,transparent 100%),
+ radial-gradient(1px 1px at 13% 86%,#fff 60%,transparent 100%),
+ radial-gradient(1px 1px at 84% 49%,#fff 60%,transparent 100%);
+ background-size:260px 230px;opacity:.48;animation:cardStars 3.8s ease-in-out infinite alternate}
+.card>*{position:relative;z-index:1}
+@keyframes cardStars{from{opacity:.18;filter:brightness(.85)}to{opacity:.7;filter:brightness(1.5)}}
+
 </style>
 </head>
 <body>
 <main class="page">
 <div class="ambient a1"></div><div class="ambient a2"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
 <section class="card" aria-live="polite">
-<div class="brand"><span>♡</span> LITTLE MOMENTS</div><button type="button" class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Turn gentle music on">♫ Music: Off</button>
+<div class="brand"><span>♡</span> LITTLE MOMENTS</div>
 <div class="content" id="content">
 <div class="tiny">✧</div><p class="eyebrow">A little something, just for you</p>
 <h1>Hey, <em>Nuratu 🎀</em>.</h1>
@@ -151,7 +168,7 @@ function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}i
 function toggleMusic(){
 musicOn=!musicOn;const btn=document.getElementById('musicToggle');btn.textContent=musicOn?'♫ Music: On':'♫ Music: Off';btn.setAttribute('aria-pressed',String(musicOn));btn.setAttribute('aria-label',musicOn?'Turn gentle music off':'Turn gentle music on');if(musicOn)startMusic();else stopMusic();
 }
-document.getElementById('musicToggle').addEventListener('click',toggleMusic);
+
 
 function showMessage(){
 content.innerHTML='<div class="icon">♡</div><p class="eyebrow">A LITTLE NOTE FOR YOU</p><div class="count">A MOMENT FOR YOU · 0'+(step+1)+'</div><h2>'+messages[step]+'</h2><div class="dots"><i class="active"></i><i class="'+(step>0?'active':'')+'"></i><i class="'+(step>1?'active':'')+'"></i></div><button class="primary" id="next">'+(step===2?'One last thing':'Keep going')+' <span>→</span></button>';
@@ -183,7 +200,7 @@ function showEnding(){
 content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self, Nuratu.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
 document.getElementById('again').addEventListener('click',()=>{step=0;complimentCount=0;location.reload();});
 }
-document.addEventListener('click',function(event){const gift=event.target.closest('#openGift');if(gift){event.preventDefault();if(gift.classList.contains('opening'))return;gift.classList.add('opening');gift.setAttribute('aria-busy','true');step=0;setTimeout(()=>{showMessage();},650);}},true);
+document.addEventListener('click',function(event){const gift=event.target.closest('#openGift');if(gift){event.preventDefault();if(gift.classList.contains('opening'))return;if(!musicOn){musicOn=true;startMusic();}gift.classList.add('opening');gift.setAttribute('aria-busy','true');step=0;setTimeout(()=>{showMessage();},650);}},true);
 })();
 </script>
 </body></html>
