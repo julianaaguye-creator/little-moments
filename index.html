@@ -73,6 +73,42 @@ footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876
 .wish-reveal{font:italic 16px/1.8 'Playfair Display',serif;color:#fff;margin:8px auto 16px;max-width:340px;text-shadow:0 2px 12px #665b9a66}
 @media(max-width:520px){.music-toggle{right:16px;top:17px;padding:7px 9px;font-size:9px}}
 
+
+/* Full-page starlight: a soft, continuous shimmer across the whole experience */
+.page{isolation:isolate}
+.page:before,.page:after{content:"";position:absolute;inset:-35%;pointer-events:none;z-index:1;background-repeat:repeat;mix-blend-mode:screen}
+.page:before{
+ background-image:
+ radial-gradient(2px 2px at 8% 12%,#fff 55%,transparent 100%),
+ radial-gradient(2px 2px at 23% 72%,#fff8d9 55%,transparent 100%),
+ radial-gradient(3px 3px at 44% 28%,#fff 55%,transparent 100%),
+ radial-gradient(2px 2px at 61% 83%,#fff 55%,transparent 100%),
+ radial-gradient(2px 2px at 79% 19%,#fff8ed 55%,transparent 100%),
+ radial-gradient(3px 3px at 92% 58%,#fff 55%,transparent 100%);
+ background-size:310px 270px;opacity:.55;
+ animation:starlightDrift 24s linear infinite,starlightPulse 4s ease-in-out infinite alternate
+}
+.page:after{
+ background-image:
+ radial-gradient(1px 1px at 15% 38%,#fff 60%,transparent 100%),
+ radial-gradient(2px 2px at 36% 91%,#fff 60%,transparent 100%),
+ radial-gradient(1px 1px at 54% 11%,#fff 60%,transparent 100%),
+ radial-gradient(2px 2px at 73% 48%,#fff 60%,transparent 100%),
+ radial-gradient(1px 1px at 88% 87%,#fff 60%,transparent 100%);
+ background-size:230px 220px;opacity:.48;
+ animation:starlightDrift 34s linear infinite reverse,starlightPulse 3.2s ease-in-out infinite alternate-reverse
+}
+.card{z-index:2;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-40%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 20% 25%,#fff9 0,transparent 35%),radial-gradient(ellipse at 82% 72%,#f8c9ff88 0,transparent 38%);opacity:.55;animation:cardBloom 7s ease-in-out infinite alternate}
+.card>*{position:relative;z-index:1}
+.spark{z-index:1;text-shadow:0 0 9px #fff,0 0 22px #fff7d9;animation:float 5s ease-in-out infinite,starTwinkle 2.8s ease-in-out infinite alternate}
+.s2{animation-delay:1s,.7s}.s3{animation-delay:0s,1.4s}
+@keyframes starlightDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(35px,-25px,0)}}
+@keyframes starlightPulse{from{opacity:.22;filter:blur(.1px)}to{opacity:.78;filter:blur(1px)}}
+@keyframes cardBloom{from{transform:scale(.92);opacity:.28}to{transform:scale(1.08);opacity:.75}}
+@keyframes starTwinkle{0%{opacity:.35;filter:brightness(.9) drop-shadow(0 0 2px #fff)}100%{opacity:1;filter:brightness(1.5) drop-shadow(0 0 13px #fff)}}
+@media(prefers-reduced-motion:reduce){.page:before,.page:after,.card:before,.spark{animation:none!important}}
+
 </style>
 </head>
 <body>
