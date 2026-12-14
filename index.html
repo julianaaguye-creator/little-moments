@@ -37,7 +37,7 @@ footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#876
 .magic{font-size:38px;letter-spacing:9px;margin:12px 0 17px;animation:float 3s ease-in-out infinite}.magic-end{font:500 clamp(27px,5vw,36px)/1.45 'Playfair Display',serif;color:#654b78;margin:8px auto 18px}
 
 
-/* Extra motion and Nuratu's little teddy-bear hug */
+/* Extra motion and a little teddy-bear hug */
 .content > *{animation:sceneEnter .55s cubic-bezier(.2,.75,.25,1) both}
 .content > *:nth-child(2){animation-delay:.06s}.content > *:nth-child(3){animation-delay:.12s}.content > *:nth-child(4){animation-delay:.18s}
 @keyframes sceneEnter{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -213,7 +213,7 @@ footer{z-index:4}
 <div class="brand"><span>♡</span> LITTLE MOMENTS</div>
 <div class="content" id="content">
 <div class="tiny">✧</div><p class="eyebrow">A little something, just for you</p>
-<h1>Hey, <em>Nuratu 🎀</em>.</h1>
+<h1>A little hello for you.</h1>
 <p class="copy">I made a little something for you.<br>Nothing big. Just a moment to make you smile.</p>
 <button type="button" class="gift" id="openGift" aria-label="Open your gift"><span class="glow"></span><span class="box"><span class="lid"></span><span class="rv"></span><span class="rh"></span><span class="bow">♡</span></span><span class="caption">Tap to open your little gift</span></button>
 <p class="bottom">MADE WITH A LITTLE EXTRA THOUGHT <span>♡</span></p>
@@ -253,11 +253,11 @@ content.innerHTML='<div class="icon">♡</div><p class="eyebrow">A LITTLE NOTE F
 document.getElementById('next').addEventListener('click',()=>{step++;if(step<messages.length)showMessage();else showGarden();});
 }
 function showGarden(){
-content.innerHTML='<div class="icon">✿</div><p class="eyebrow">A LITTLE PLACE OF HAPPINESS</p><div class="scene-art"><span class="butterfly b1">🦋</span><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="butterfly b2">🦋</span></div><div class="teddy-hug"><span class="teddy">🧸</span><span class="teddy-heart">❤️</span><span class="teddy-caption">A little bear hug for you</span></div><div class="garden-title">A tiny garden for Nuratu</div><p class="scene-copy">A little colour, a little sunshine, and a few flowers to brighten your day. Imagine this as your own little corner of happiness. 🌷</p><button class="primary" id="letterBtn">A little letter awaits <span>→</span></button>';
+content.innerHTML='<div class="icon">✿</div><p class="eyebrow">A LITTLE PLACE OF HAPPINESS</p><div class="scene-art"><span class="butterfly b1">🦋</span><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="butterfly b2">🦋</span></div><div class="teddy-hug"><span class="teddy">🧸</span><span class="teddy-heart">❤️</span><span class="teddy-caption">A little bear hug for you</span></div><div class="garden-title">A tiny garden of happiness</div><p class="scene-copy">A little colour, a little sunshine, and a few flowers to brighten your day. Imagine this as your own little corner of happiness. 🌷</p><button class="primary" id="letterBtn">A little letter awaits <span>→</span></button>';
 document.getElementById('letterBtn').addEventListener('click',showLetter);
 }
 function showLetter(){
-content.innerHTML='<div class="icon">✉</div><p class="eyebrow">A NOTE, JUST FOR YOU</p><div class="letter"><p>Dear Nuratu,</p><p>I hope this little surprise finds you smiling. You deserve kind moments, beautiful days, and reminders that the world is a brighter place with people like you in it.</p><p>Never forget to give yourself the same kindness and happiness you bring to others.</p><p class="sign">With a little thought ♡</p></div><button class="primary" id="complimentBtn">A few little compliments <span>→</span></button>';
+content.innerHTML='<div class="icon">✉</div><p class="eyebrow">A NOTE, JUST FOR YOU</p><div class="letter"><p>Hello,</p><p>I hope this little surprise finds you smiling. You deserve kind moments, beautiful days, and reminders that the world is a brighter place with people like you in it.</p><p>Never forget to give yourself the same kindness and happiness you bring to others.</p><p class="sign">With a little thought ♡</p></div><button class="primary" id="complimentBtn">A few little compliments <span>→</span></button>';
 document.getElementById('complimentBtn').addEventListener('click',showCompliments);
 }
 function showCompliments(){
@@ -269,13 +269,13 @@ document.getElementById('finishBtn').addEventListener('click',showWish);
 }
 
 function showWish(){
-content.innerHTML='<div class="icon">✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="garden-title">Make a wish, Nuratu</div><p class="scene-copy">Close your eyes for a moment, think of something lovely, then tap the glowing star. ✨</p><div class="wish-sky"><button type="button" class="wish-star" id="wishStar" aria-label="Make your wish">✦</button></div><p class="wish-reveal" id="wishReveal">Your little moment of magic is waiting...</p><button class="primary" id="wishContinue" disabled style="opacity:.5">One last surprise <span>→</span></button>';
+content.innerHTML='<div class="icon">✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="garden-title">Make a wish</div><p class="scene-copy">Close your eyes for a moment, think of something lovely, then tap the glowing star. ✨</p><div class="wish-sky"><button type="button" class="wish-star" id="wishStar" aria-label="Make your wish">✦</button></div><p class="wish-reveal" id="wishReveal">Your little moment of magic is waiting...</p><button class="primary" id="wishContinue" disabled style="opacity:.5">One last surprise <span>→</span></button>';
 document.getElementById('wishStar').addEventListener('click',()=>{const star=document.getElementById('wishStar');if(star.classList.contains('made'))return;star.classList.add('made');const sky=document.querySelector('.wish-sky');sky.classList.add('launched');star.textContent='✧';star.disabled=true;document.getElementById('wishReveal').textContent='A little wish is finding its way into the universe...';const next=document.getElementById('wishContinue');setTimeout(()=>{document.getElementById('wishReveal').textContent='May the things your heart quietly hopes for find their way to you. May beautiful surprises always find you, too. 💜';next.disabled=false;next.style.opacity='1';},1450);});
 document.getElementById('wishContinue').addEventListener('click',showEnding);
 }
 
 function showEnding(){
-content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self, Nuratu.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
+content.innerHTML='<div class="final"><div class="magic">✧ 💗 ✧</div><p class="eyebrow">A LITTLE WISH FOR YOU</p><div class="magic-end">Keep being your lovely self.</div><p class="copy">'+ending+'</p><p class="sub">May your days be full of colour, laughter and lovely little surprises. 🦋</p><button class="again" id="again">Experience it again ↗</button></div>';
 document.getElementById('again').addEventListener('click',()=>{step=0;complimentCount=0;location.reload();});
 }
 document.addEventListener('click',function(event){const gift=event.target.closest('#openGift');if(gift){event.preventDefault();if(gift.classList.contains('opening'))return;if(!musicOn){musicOn=true;startMusic();}gift.classList.add('opening');gift.setAttribute('aria-busy','true');step=0;setTimeout(()=>{showMessage();},650);}},true);
