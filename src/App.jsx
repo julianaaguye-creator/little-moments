@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const surprise = {
-  name: 'Someone Special',
+  name: 'you',
   eyebrow: 'A little something, just for you',
   messages: [
     'Some people have a way of making an ordinary day feel a little brighter. You are one of those people.',
